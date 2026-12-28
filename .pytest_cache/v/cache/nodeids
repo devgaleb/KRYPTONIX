@@ -1,0 +1,21 @@
+[
+  "tests/test_device_identity.py::test_identity_creation_and_signature",
+  "tests/test_device_identity.py::test_identity_refuses_overwrite",
+  "tests/test_engine_gateway.py::test_authentication_burst_rule_triggers_in_test_store",
+  "tests/test_engine_gateway.py::test_high_detection_creates_incident_and_alert_action",
+  "tests/test_engine_gateway.py::test_store_ingests_event_and_verifies_evidence",
+  "tests/test_event_schema.py::test_event_bounds_string_fields",
+  "tests/test_event_schema.py::test_event_normalises_required_fields_and_generates_ids",
+  "tests/test_event_schema.py::test_event_rejects_missing_required_field[action]",
+  "tests/test_event_schema.py::test_event_rejects_missing_required_field[category]",
+  "tests/test_event_schema.py::test_event_rejects_missing_required_field[host]",
+  "tests/test_event_schema.py::test_event_rejects_missing_required_field[source]",
+  "tests/test_event_schema.py::test_event_rejects_non_object_attributes",
+  "tests/test_event_schema.py::test_event_rejects_oversized_payload",
+  "tests/test_update_signature.py::test_update_verifier_accepts_valid_signature",
+  "tests/test_update_signature.py::test_update_verifier_rejects_tampered_artifact",
+  "tests_engine.py::EngineTests::test_auth_burst_detection",
+  "tests_engine.py::EngineTests::test_engine_registry_has_native_custom_engines",
+  "tests_engine.py::EngineTests::test_evidence_chain_verifies",
+  "tests_engine.py::EngineTests::test_ingest_and_evidence"
+]

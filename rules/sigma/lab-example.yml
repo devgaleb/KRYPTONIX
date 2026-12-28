@@ -1,0 +1,14 @@
+title: Repeated Authentication Failure - KRYPTONIX Lab
+id: 54d7b04e-1b3d-4e6a-bf02-0d9a8e1c0101
+status: test
+description: Demonstration rule for the visual Sigma laboratory.
+logsource:
+  category: authentication
+  product: any
+detection:
+  selection:
+    action: authentication_failure
+  condition: selection
+level: medium
+tags:
+  - attack.t1110

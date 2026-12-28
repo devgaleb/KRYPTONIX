@@ -1,0 +1,22 @@
+{
+  "gateway": {
+    "host": "127.0.0.1",
+    "port": 8788,
+    "max_request_bytes": 262144
+  },
+  "telemetry": {
+    "retention_days": 30,
+    "synthetic_data_enabled": false
+  },
+  "security": {
+    "remote_management_enabled": false,
+    "automatic_remediation_enabled": false,
+    "require_signed_policy": true,
+    "require_signed_updates": true
+  },
+  "ai": {
+    "enabled": false,
+    "provider": "local-only",
+    "allow_external_network": false
+  }
+}

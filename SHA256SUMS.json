@@ -1,0 +1,201 @@
+{
+  "algorithm": "sha256",
+  "files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "50b379f4bc2eaaea621a18f39c1d5c0700c0d50a534855061fe57530b1a27e0a"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "d6987942091041cc1c0a8e10a1edf09750dab91173887ff9e540af4ed37b42d8"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "e77a2fde2abb0bcd1e711c02017fd621f534dfaed5cb488c2f7fdc29d5b30015"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "e6d56bf472537e4b33b3a7e5093f6ea8589c6b1c112784b0afd21d513e3b0e0b"
+    },
+    {
+      "path": "README.md",
+      "sha256": "86c7d1ebda07e100007520b1eecba77c1ef3e33af1e9a3c2f4e5e5144e5c4142"
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "28c3b4db10a1a28034a0e5ccd7c82c4378d2a6050140b1019f68b986dc6d60df"
+    },
+    {
+      "path": "collectors/event_schema.py",
+      "sha256": "4935e7c5dffa37648f514cc619566c7a61cf711b7d92e939e61838375854ad81"
+    },
+    {
+      "path": "collectors/linux_audit.py",
+      "sha256": "82097169fcda6d9c8c85728c3e4a68a89862e475927c942c1d5ac467edd42695"
+    },
+    {
+      "path": "collectors/macos_esf_status.swift",
+      "sha256": "76bab05d334590890527ec69849f970a58c6a148d698f7f1e7ef1d43b7662858"
+    },
+    {
+      "path": "collectors/windows_eventlog.ps1",
+      "sha256": "6b79411b0ccfaa2b34ebf28b715e888d2fde10f4241d32f25ebd0a2efb80104f"
+    },
+    {
+      "path": "config.example.json",
+      "sha256": "33a3326c287da02a887efe7bfa09c63d4187dc7549105abcaff52b5fd49b6a38"
+    },
+    {
+      "path": "core/Cargo.toml",
+      "sha256": "ac9adc6e4d3c4eb0db11a7b751d21a380a038deecf654c4b297d3c3344e7dd9c"
+    },
+    {
+      "path": "core/src/lib.rs",
+      "sha256": "68a89b44c21d855e88e51fab53c0c982286614f91b2b5fa00df9b266b9c44fb3"
+    },
+    {
+      "path": "core/src/main.rs",
+      "sha256": "321881873b6852cd9c8b0b1eda1f1366b69850537e5370e665d6bfe3afcb2463"
+    },
+    {
+      "path": "dashboard/index.html",
+      "sha256": "7a0ef61ac3f9c2c252ec2538c9c593d2a3150c9c9d5c46b2c19730cc1318b51f"
+    },
+    {
+      "path": "dashboard/package.json",
+      "sha256": "26fee8ab4d2b8a1a33969d60e8bb7ae3b4f4d98f9f1cc9ce10a4203beaaf5118"
+    },
+    {
+      "path": "dashboard/src/App.tsx",
+      "sha256": "289601299bf1f363d9935f866491f55523a96ded2af3b203951bbbbdb50e8040"
+    },
+    {
+      "path": "dashboard/src/main.tsx",
+      "sha256": "e017de8935f16243c233c40ee48de0c00b3b7eb38da25f5a93b19c36e4184b4d"
+    },
+    {
+      "path": "dashboard/src/style.css",
+      "sha256": "ef4701d1998f89a50fb0f0ceb234645de76f975d0295ea364875d0dbf8bac899"
+    },
+    {
+      "path": "dashboard/tsconfig.json",
+      "sha256": "f9b7be7f0032829e596537ec99924aa495dbe9dfb1a2dfad9495db2e2600b1dc"
+    },
+    {
+      "path": "dashboard/vite.config.ts",
+      "sha256": "a64500b58c376b9e886092ce84f9f27c5d8fbd8512b68c757e9e4f461427e865"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "11a3e552c6be991e6e74af2c2f3c7ba13e02a681efef6ebac3fcb50f0e731399"
+    },
+    {
+      "path": "docs/ENGINE_INTEGRATIONS.md",
+      "sha256": "c096fe5d74aaaa9d8e2b18353d4f82d548501d7d8cb0e2abbbd4a6550d4a2aab"
+    },
+    {
+      "path": "docs/LOCAL_AI.md",
+      "sha256": "d30380211ff4a0e0bebf72bcf4805ac8982e625b831bec9224d75c0aa7d6b027"
+    },
+    {
+      "path": "docs/OPEN_SOURCE_INTEGRATIONS.md",
+      "sha256": "e94e69afae7f13bfbd8c782b70f87eb721cf185fdcd87efe4e2885efa5314d0d"
+    },
+    {
+      "path": "docs/PLATFORM_COLLECTORS.md",
+      "sha256": "8d3c4ccb9c415213741a9ed6550d83c27fcb0f358d32f199b4a6907d91a7126c"
+    },
+    {
+      "path": "docs/PLATFORM_PLAN.md",
+      "sha256": "faf3dfc814ad539f3415e5cda38a89823e0f38d7024ed2f779cedf08147027e1"
+    },
+    {
+      "path": "docs/RELEASE_STATUS.md",
+      "sha256": "052a46d15a89f41d768eadf6e5a68716693ac5f2f9b5c1142c8c43adf03d3ea9"
+    },
+    {
+      "path": "docs/ROADMAP_0.2.md",
+      "sha256": "5faa271634bc907d0840c489d6cb672a0f7d6e701eb6ed953d7c395356fd685f"
+    },
+    {
+      "path": "docs/SECURE_UPDATES.md",
+      "sha256": "52fb054fa944481944c2a67397e6282d90f861d70deae65e8e210ee173934085"
+    },
+    {
+      "path": "docs/SIGMA_LAB.md",
+      "sha256": "af94ce426cccd7665ec4ad6c96411aee376cfeb6befff91dc48f84e8eb978afd"
+    },
+    {
+      "path": "docs/TESTING.md",
+      "sha256": "407a6509089b1870a1890d7ecf82c94f90b9ff79c92c88c03459d3a1363d29d9"
+    },
+    {
+      "path": "docs/THREAT_MODEL.md",
+      "sha256": "72eed65d5b7c439d01dd2b0160156f4a88ba8e6a13f3c594a9fc909d5deea556"
+    },
+    {
+      "path": "docs/release/OPERATIONS.md",
+      "sha256": "83f721a1666f21a4d71d8c127e7ebd87b7e46204c83f8af44bbf92f29a8767dd"
+    },
+    {
+      "path": "docs/release/PUBLICATION_GATE.md",
+      "sha256": "1811ea07e28ff8ab06158218b1e546fcb02bb02536b86ee5826aae6c1d238f74"
+    },
+    {
+      "path": "engine_gateway.py",
+      "sha256": "bb23f9065074cd2d9a4f8eaecbdb0405e5fe476667b1137a488dd623bc593b17"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "f6187a376a7f8977edc34367b98d52755a3fa00ec1966255d1d1a1820992df0c"
+    },
+    {
+      "path": "rules/sigma/lab-example.yml",
+      "sha256": "55211108bcaf75dd885d01699596752b1b103e19ce2e429745439a6eef87f558"
+    },
+    {
+      "path": "scripts/healthcheck.py",
+      "sha256": "e85fe6b4d7f5a9e42ba797d60bbcaa6c3c87845492e53fdc667f5b67583e9dc8"
+    },
+    {
+      "path": "scripts/package_manifest.py",
+      "sha256": "597ad038fd363c72225e4a905fcd34169fea7406da60f0c00417950a23ea64fe"
+    },
+    {
+      "path": "scripts/run_tests.py",
+      "sha256": "1a3b13fb3c0beb56d6400993714174cce416f9e5fd0f4e7652c9e322c89134bd"
+    },
+    {
+      "path": "security/device_identity.py",
+      "sha256": "4f5b2f477002ff97c2bfd5c8747ebc8e74f35cd67d8b29851dd13416c41e9e24"
+    },
+    {
+      "path": "security/verify_update.py",
+      "sha256": "2cf18a653120b0d731dd4731011363f17df8e99d332d3e78ca44a47d5825de0f"
+    },
+    {
+      "path": "start_kryptonix.py",
+      "sha256": "e1212ecaaf46e287bec2e7f6a14643f0cdb364d2423344481a632e4563f4e2cc"
+    },
+    {
+      "path": "tests/test_device_identity.py",
+      "sha256": "ff41a15d8018656c56f360d8dcf55bad4d428f02f44b6bcb8826d5087a31a3c0"
+    },
+    {
+      "path": "tests/test_engine_gateway.py",
+      "sha256": "1b45f7c841fda9a9e72c9260b14a9292462146489b0d6067b952b29b6ed332e6"
+    },
+    {
+      "path": "tests/test_event_schema.py",
+      "sha256": "396691f315ec9a680867ee6586d60c326ddc2b1af6bac0a120b7b1ad6558495a"
+    },
+    {
+      "path": "tests/test_update_signature.py",
+      "sha256": "853fbb396eb7bfd1295f36b20af17d5747578b0d89116d999ba63ef69ca26cf2"
+    },
+    {
+      "path": "tests_engine.py",
+      "sha256": "883f383146ff643b1fe8d0578a4a255e0a5f4f23b83032147f9b74f415b3c00a"
+    }
+  ]
+}
