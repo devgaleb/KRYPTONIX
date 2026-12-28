@@ -1,189 +1,180 @@
 # KRYPTONIX
-**LOCAL-FIRST DEFENSIVE INTELLIGENCE // BUILD 0.3**
 
-KRYPTONIX is an open-source defensive security research platform. This upgrade adds a runnable local intelligence gateway, custom event-correlation engines, an explainable rule-scoring layer, a hash-linked evidence ledger, an OpenTelemetry JSON log receiver, optional RSigma/YARA-X command adapters, and a redesigned live command dashboard.
+A local-first defensive security research platform for developers and analysts who want to ingest, correlate, and investigate structured security events on their own machine.
 
-> **Honest capability boundary:** this is a functional local development/research build, not a finished commercial EDR or antivirus product. It ingests structured events submitted to its local API. It does not silently install operating-system agents, monitor every process, intercept network traffic, quarantine files, or remotely control devices. External RSigma and YARA-X functions activate only when the corresponding tools and local rules are installed.
+<p align="center">
+  <img src="https://img.shields.io/github/stars/devgaleb/KRYPTONIX?style=flat-square" alt="GitHub stars">
+  <img src="https://img.shields.io/github/last-commit/devgaleb/KRYPTONIX?style=flat-square" alt="Last commit">
+  <img src="https://img.shields.io/github/languages/top/devgaleb/KRYPTONIX?style=flat-square" alt="Top language">
+  <img src="https://img.shields.io/github/actions/workflow/status/devgaleb/KRYPTONIX/ci.yml?style=flat-square" alt="CI status">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust">
+</p>
 
-## What works in this build
+## Contents
 
-### Native KRYPTONIX engines
-- **EventWeave Fusion:** normalises structured telemetry and evaluates time-windowed event rules.
-- **Explainable Risk Engine (XRE):** produces deterministic scores with a human-readable explanation and source event references.
-- **Baseline Drift Sentinel:** compares recent event volume with a prior observation window and emits an advisory drift signal when enough baseline data exists.
-- **Signal Mesh Correlator:** creates endpoint → event → detection relationship data for investigation visualisation.
-- **Provenance Ledger:** stores hash-linked evidence records and verifies the complete local evidence chain.
-- **OTLP JSON Receiver:** accepts OpenTelemetry `resourceLogs` JSON envelopes and maps resource/log attributes into the normalised event schema.
+- [Overview](#overview)
+- [At a glance](#at-a-glance)
+- [Features](#features)
+- [Tech stack](#tech-stack)
+- [Getting started](#getting-started)
+- [Usage](#usage)
+- [Testing](#testing)
+- [Project structure](#project-structure)
+- [Roadmap](#roadmap)
+- [Contributing](#contributing)
+- [License](#license)
 
-### External engine adapters
-- **RSigma:** invokes the installed `rsigma` CLI for Sigma evaluation using a local rule file/directory and a JSON event.
-- **YARA-X:** invokes the installed `yr` CLI for local file scanning when `KRYPTONIX_YARA_RULES` points to a local rule directory.
-- Adapter state is reported as `not_installed` until the executable is detected. No external executable is bundled.
+## Overview
 
-### Dashboard
-- Live overview metrics from the local gateway.
-- Animated particle/network field with endpoint nodes derived from actual ingested event hostnames and incident markers derived from actual detections. Decorative background particles are ambient visuals, not telemetry.
-- Engine health matrix, detection stream, evidence ledger and analysis workbench.
-- Manual structured telemetry ingestion, safe synthetic demo fixtures, rule-corpus testing and local file hashing/YARA-X analysis.
+KRYPTONIX provides a local API and dashboard for submitting structured telemetry, evaluating event rules, and examining detections and their evidence. Its native engines include explainable risk scoring, baseline drift signals, event correlation, and a hash-linked evidence ledger.
 
-## Requirements
+This is a functional local development and research build, not a finished commercial EDR or antivirus product. It processes events submitted to its local API; it does not silently install operating-system agents, monitor every process, intercept network traffic, quarantine files, or remotely control devices. RSigma and YARA-X adapters require their respective tools and local rules.
+
+## At a glance
+
+| | |
+|---|---|
+| **What it is** | Local-first defensive security research platform |
+| **Who it is for** | Developers and analysts working with structured security events |
+| **Entry point** | `python start_kryptonix.py` |
+| **License** | See [LICENSE](LICENSE) |
+
+## Features
+
+- **Correlate structured events:** EventWeave normalises submitted telemetry and evaluates time-windowed rules.
+- **Understand detections:** The Explainable Risk Engine produces deterministic scores, explanations, and source-event references.
+- **Spot volume changes:** Baseline Drift Sentinel compares recent event volume with a prior observation window when enough baseline data is available.
+- **Trace relationships:** Signal Mesh builds endpoint, event, and detection relationships for investigation.
+- **Verify local evidence:** The Provenance Ledger stores hash-linked records and verifies the local evidence chain.
+- **Ingest OpenTelemetry logs:** The OTLP JSON receiver maps `resourceLogs` attributes into the normalised event schema.
+- **Use optional local scanners:** Adapters can invoke installed RSigma and YARA-X command-line tools; neither tool is bundled.
+- **Investigate in the dashboard:** View gateway metrics, engine state, detections, evidence, and relationship data; submit events, test rules, and hash or scan local files.
+- **Try labelled simulations:** Seed synthetic demo events explicitly marked as simulations. They are not evidence of an actual incident.
+
+## Tech stack
+
+| Layer | Choice | Why it fits |
+|---|---|---|
+| Intelligence gateway | Python | Runs the local API and event-processing engines |
+| Dashboard | React, TypeScript, Vite | Provides the browser-based local dashboard |
+| Existing foundation | Rust | Separate foundation in `core/`, runnable independently |
+| Optional integrations | RSigma, YARA-X CLIs | Invoke local rule evaluation and file scanning when installed |
+
+## Getting started
+
+### Prerequisites
+
 - Python 3.10+
 - Node.js 20+
 - npm
-- Optional: RSigma CLI (`rsigma`) and YARA-X CLI (`yr`) for those adapters.
+- Optional: RSigma CLI (`rsigma`) and YARA-X CLI (`yr`) for their adapters
 
-## Run KRYPTONIX
+### Clone and install
 
-1. Open a terminal in the project root.
-2. Install dashboard dependencies:
+```bash
+git clone https://github.com/devgaleb/KRYPTONIX.git
+cd KRYPTONIX
+cd dashboard
+npm install
+cd ..
+```
 
-   ```bash
-   cd dashboard
-   npm install
-   cd ..
-   ```
+### Environment variables
 
-3. Start both local services:
+The YARA-X adapter uses `KRYPTONIX_YARA_RULES` to locate a local rules directory. Leave it unset if you are not using that adapter.
 
-   ```bash
-   python start_kryptonix.py
-   ```
+<details>
+<summary>Environment variables</summary>
 
-4. Open the Vite URL printed in the terminal (normally `http://127.0.0.1:5173`).
+| Name | Required | Purpose |
+|---|---|---|
+| `KRYPTONIX_YARA_RULES` | No | Path to a local YARA rules directory for YARA-X scanning |
 
-The intelligence API listens on `127.0.0.1:8788` only. The existing Rust foundation remains in `core/` and can still be run independently with `cargo test` and `cargo run`; the new dashboard uses the Python intelligence gateway.
+</details>
 
-## Run tests
+### Development
+
+Start the local services:
+
+```bash
+python start_kryptonix.py
+```
+
+Open the Vite URL printed in the terminal, normally `http://127.0.0.1:5173`. The intelligence API listens only on `127.0.0.1:8788`.
+
+### Production dashboard build
+
+```bash
+cd dashboard
+npm run build
+```
+
+The Rust foundation can also be run independently from the project root:
+
+```bash
+cd core
+cargo test
+cargo run
+```
+
+## Usage
+
+Submit a structured event to the local gateway:
+
+```bash
+curl -X POST http://127.0.0.1:8788/api/v2/ingest \
+  -H "Content-Type: application/json" \
+  -d '{"source":"local-test-adapter","host":"WORKSTATION-01","category":"identity","action":"authentication_failure"}'
+```
+
+The dashboard also supports manual event ingestion, synthetic demo fixtures, rule-corpus testing, and local file hashing with optional YARA-X analysis.
+
+## Testing
+
+Run the Python engine tests and a syntax check from the project root:
 
 ```bash
 python -m unittest -v tests_engine.py
 python -m py_compile engine_gateway.py tests_engine.py
 ```
 
-Dashboard production build:
+The repository also includes pytest tests for the engine gateway, event schema, device identity, and update-signature verification:
 
 ```bash
-cd dashboard
-npm install
-npm run build
+python -m pytest
 ```
 
-## API reference
+Build the dashboard with `npm run build` from `dashboard/`. The Rust foundation has its own `cargo test` suite in `core/`.
 
-All endpoints are loopback-only on `http://127.0.0.1:8788`.
-
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/api/v2/health` | Gateway health |
-| GET | `/api/v2/overview` | Persisted metrics |
-| GET | `/api/v2/engines` | Native/external engine states |
-| GET | `/api/v2/events` | Recent telemetry |
-| GET | `/api/v2/detections` | Recent detections |
-| GET | `/api/v2/evidence` | Evidence records |
-| GET | `/api/v2/evidence/verify` | Verify the entire local evidence chain |
-| GET | `/api/v2/graph` | Endpoint/event/detection relationship graph |
-| GET | `/api/v2/rules` | Built-in EventWeave rules |
-| POST | `/api/v2/ingest` | Ingest one structured event |
-| POST | `/api/v2/otlp/logs` | Ingest OTLP JSON `resourceLogs` |
-| POST | `/api/v2/demo/seed` | Create clearly labelled synthetic test events |
-| POST | `/api/v2/rules/test` | Test one event or an event corpus without persistence |
-| POST | `/api/v2/files/scan` | Hash a local file and optionally run YARA-X |
-| POST | `/api/v2/integrations/rsigma/evaluate` | Evaluate one JSON event with local RSigma |
-
-Example event:
-
-```json
-{
-  "source": "local-test-adapter",
-  "host": "WORKSTATION-01",
-  "category": "identity",
-  "action": "authentication_failure"
-}
-```
-
-Example request:
-
-```bash
-curl -X POST http://127.0.0.1:8788/api/v2/ingest \\
-  -H "Content-Type: application/json" \\
-  -d '{"source":"local-test-adapter","host":"WORKSTATION-01","category":"identity","action":"authentication_failure"}'
-```
-
-The demo button submits synthetic records explicitly marked as simulations. Do not treat demo detections as evidence of an actual incident.
-
-## Optional integrations
-
-### RSigma
-Install RSigma using its upstream instructions, then confirm `rsigma --help` works in the same environment that launches KRYPTONIX. The adapter calls the `rsigma eval -r RULES -e EVENT --pretty` interface. RSigma project and CLI documentation: https://github.com/timescale/rsigma and https://rsigma.io/.
-
-### YARA-X
-Install the YARA-X CLI (`yr`) and create/obtain a local YARA rules directory from sources you trust. Set the environment variable before launching KRYPTONIX:
-
-```bash
-# Linux/macOS example
-export KRYPTONIX_YARA_RULES="$HOME/security-rules"
-python start_kryptonix.py
-```
-
-```powershell
-# Windows PowerShell example
-$env:KRYPTONIX_YARA_RULES = "$HOME\security-rules"
-python start_kryptonix.py
-```
-
-The scanner invokes `yr scan --output-format json RULES_PATH FILE_PATH`, caps analysis at 100 MiB and applies a 45-second process timeout. YARA-X CLI reference: https://virustotal.github.io/yara-x/docs/cli/commands/.
-
-## Security model and limitations
-- The gateway binds to `127.0.0.1` only. Do not change this to a public/network bind.
-- This build has no remote device-management plane, user accounts, mutual TLS, signed update channel, OS-level tamper protection, or native endpoint service installation.
-- The local API is intended for a single-user development environment. Do not expose it to other machines or treat loopback binding as a substitute for authentication in a multi-user environment.
-- File analysis reads a user-specified local path, computes SHA-256, and optionally invokes YARA-X. A hash by itself is not a malware verdict. No files are automatically modified, deleted, quarantined, or executed.
-- Event rules are transparent starter rules, not a complete Sigma implementation. RSigma is an optional external adapter for real Sigma rule evaluation.
-- Behaviour scoring is deterministic and advisory. It is not a trained ML model and cannot establish compromise by itself.
-- The evidence chain detects accidental or partial tampering within the local database, but a privileged attacker who can rewrite the database and recompute the chain could forge it. Use independent signed/external anchoring for stronger assurance.
-- The OTLP receiver currently accepts OTLP JSON logs. It is not a complete OTLP gRPC/HTTP protobuf collector.
-- Native Windows ETW, Linux audit/eBPF, and macOS Endpoint Security collectors are not bundled in this build. The ingest schema and adapter boundary are ready for separately permissioned collectors.
-
-## Repository layout
+## Project structure
 
 ```text
-core/                 Original Rust local core (preserved)
-engine_gateway.py     Local event, detection, evidence and integration gateway
-tests_engine.py       Original gateway unit tests
-tests/                Automated schema, identity, signature and gateway tests
-scripts/run_tests.py  Test runner with optional coverage reporting
-docs/TESTING.md       Test scope and manual acceptance requirements
-start_kryptonix.py    Starts the gateway and dashboard
-dashboard/            React + TypeScript command interface
-docs/                 Architecture, platform and threat-model documentation
+.
+├── collectors/   # Platform event collectors and event schema
+├── core/         # Rust foundation
+├── dashboard/    # React and TypeScript dashboard
+├── docs/         # Architecture, operations, security, and integration docs
+├── rules/        # Local rule examples
+├── scripts/      # Test, health-check, and packaging utilities
+├── security/     # Device identity and update verification
+└── tests/        # Python tests for gateway and security components
 ```
 
-## Licensing
-Original KRYPTONIX code is Apache-2.0 unless otherwise noted. External integrations retain their own upstream licences and must be reviewed before redistribution.
+## Roadmap
 
+- [ ] Expand platform collector integrations beyond submitted local API events.
+- [ ] Extend the rule corpus and event-correlation coverage.
+- [ ] Continue documenting and validating secure update and release workflows.
 
-## KRYPTONIX 1.0.0 expansion
+## Contributing
 
-See `docs/RELEASE_STATUS.md`, `docs/PLATFORM_COLLECTORS.md`, `docs/SIGMA_LAB.md`, `docs/LOCAL_AI.md`, and `docs/SECURE_UPDATES.md` for added components and exact capability boundaries. The expanded collectors are opt-in and visible; no remote control or automatic remediation is enabled.
+- Open an issue using the repository’s issue templates to report a bug or propose a change.
+- Use a descriptive branch name for your work.
+- In pull requests, summarize the change and include relevant tests or build results.
 
+## License
 
-## Release candidate 1.1.0-rc1
-
-This package adds CI workflow, project metadata, example configuration, read-only health check, SHA-256 release manifest tooling, security policy, operations guidance, contribution rules and an explicit publication gate. See `docs/release/PUBLICATION_GATE.md` before making production or compliance claims.
-
-## Automated tests
-
-Install the development and identity test dependencies, then run the suite:
-
-```bash
-python -m pip install -e '.[dev,identity]'
-python scripts/run_tests.py
-```
-
-See `docs/TESTING.md` for test scope, result meanings and capabilities that remain unimplemented or require manual cross-platform validation. A passing test suite is not a security certification or proof of production EDR completeness.
-
-## Incident response workflow (1.3.0 development)
-
-The local gateway automatically creates a durable incident and queues an analyst-alert record whenever a detection fires. Open `Incident response` in the dashboard to review incidents and acknowledge them. Incident creation and acknowledgement are written to the evidence ledger.
-
-This release does **not** automatically isolate endpoints, terminate processes, change firewall rules, or quarantine files. Those actions require tested platform-specific agents, explicit operator approval, and a separately reviewed deployment design. The gateway is loopback-only and is not a remote management service.
+See [LICENSE](LICENSE).
