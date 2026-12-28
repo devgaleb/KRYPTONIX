@@ -1,0 +1,26 @@
+name: Maintenance
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/stale@v9
+        with:
+          days-before-issue-stale: 60
+          days-before-issue-close: 14
+          days-before-pr-stale: 45
+          days-before-pr-close: 14
+          exempt-issue-labels: "pinned,security"
+          stale-issue-message: "No activity for 60 days. This closes in two weeks unless something changes."
+          close-issue-message: "Closed after 74 days without activity. Reopen it whenever it matters again."
+          stale-pr-message: "No activity for 45 days. This closes in two weeks unless it is still being worked on."
+          close-pr-message: "Closed after 59 days without activity. Reopen it whenever you pick it up again."
