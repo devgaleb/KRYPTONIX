@@ -1,25 +1,29 @@
 # Python
 __pycache__/
 *.py[cod]
-.venv/
-venv/
+*$py.class
+
+# Test and coverage artifacts
 .pytest_cache/
-# Local data and secrets
-*.db
-*.db-shm
-*.db-wal
-state/
-.env
-*.pem
-*.key
-# JavaScript
-node_modules/
-dashboard/dist/
-dashboard/.vite/
-# Build outputs
-dist/
-build/
-*.zip
-coverage.xml
 .coverage
 htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Rust build output
+core/target/
+
+# Node.js and frontend build output
+dashboard/node_modules/
+dashboard/dist/
+
+# Local environment and editor files
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.DS_Store

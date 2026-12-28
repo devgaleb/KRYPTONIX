@@ -1,0 +1,20 @@
+name: Bug report
+description: Report a reproducible problem in KRYPTONIX
+labels: [bug]
+body:
+  - type: input
+    id: summary
+    attributes:
+      label: Summary
+      description: A short description of the problem.
+      placeholder: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Include steps to reproduce, expected and actual behavior, and relevant environment details.
+      placeholder: Describe the issue and how to reproduce it.
+    validations:
+      required: true
